@@ -1,0 +1,18 @@
+#!name=Lee-Ctrip-Clean
+#!desc=携程纯jq去广告。MitM仅m.ctrip.com单主机，只命中tripAds广告接口，不碰下单/支付/登录路径；零脚本零外发。网关REJECT默认关，去广告不生效时才开并先测下单流程。
+#!author=J.A.R.V.I.S.
+#!arguments=splash:true,popup:true,waterfall:true,tracking:REJECT,gateway:DIRECT
+#!arguments-desc=splash/popup/waterfall: 开屏/弹窗/瀑布广告开关；tracking: 广告埋点域名策略；gateway: TCP网关策略，默认DIRECT放行。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 jq Rewrite | mitm: m.ctrip.com | risk: low-medium
+
+[Rule]
+DOMAIN,ma-adx.ctrip.com,{{{tracking}}}
+DOMAIN,tcpgateway-ali2.ctrip.com,{{{gateway}}}
+DOMAIN,tcpgateway-sgp.trip.com,{{{gateway}}}
+
+[Body Rewrite]
+^https://m\.ctrip\.com/restapi/soa2/13916/json/tripAds(\?|$) http-response-jq '([if {{{splash}}} then 5 else empty end, if {{{popup}}} then 2 else empty end, if {{{waterfall}}} then 1 else empty end]) as $drop | if (.seats|type)=="array" then .seats |= map(if (.ads|type)=="array" then .ads |= map(select(((.impType|try tonumber catch -999) as $t | ($drop|index($t))==null))) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% m.ctrip.com

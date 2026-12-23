@@ -1,0 +1,19 @@
+#!name=Lee-QQMusic-Rules
+#!desc=QQ音乐一档Rule-only去广告，零MitM零脚本：只拦专用广告主机精确域名，不采纳腾讯共享域后缀全杀/QUIC拦截。注：看广告换免费听依赖广告SDK，用免费听时把policy改DIRECT或关模块。开屏MitM二档未纳入。
+#!author=J.A.R.V.I.S.
+#!arguments=policy:REJECT
+#!arguments-desc=policy: 广告域名策略；用免费听模式时改DIRECT。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L2 域名 | mitm: none | risk: low
+
+[Rule]
+DOMAIN,ad.tencentmusic.com,{{{policy}}}
+DOMAIN,adcdn.tencentmusic.com,{{{policy}}}
+DOMAIN,adcdn6.tencentmusic.com,{{{policy}}}
+DOMAIN,adexpo.tencentmusic.com,{{{policy}}}
+DOMAIN,adclick.tencentmusic.com,{{{policy}}}
+DOMAIN,adstats.tencentmusic.com,{{{policy}}}
+DOMAIN,tmead.y.qq.com,{{{policy}}}
+DOMAIN,tmeadbak.y.qq.com,{{{policy}}}
+DOMAIN,tmeadcomm.y.qq.com,{{{policy}}}
+DOMAIN,tmeadquic.y.qq.com,{{{policy}}}

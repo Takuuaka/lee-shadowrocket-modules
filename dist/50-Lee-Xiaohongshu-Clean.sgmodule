@@ -1,0 +1,20 @@
+#!name=Lee-Xiaohongshu-Clean
+#!desc=小红书核心去广告：开屏+信息流强广告+弹窗引导，纯jq零脚本。MitM仅edith/www/rec/so四精确主机；不含去水印/解除保存/带货直播净化/QUIC拒绝。开屏有缓存，清缓存后冷启动验证。
+#!author=J.A.R.V.I.S.
+#!arguments=feed:true,splash:true
+#!arguments-desc=feed: 信息流/视频流强广告过滤；splash: 开屏与config广告字段清理。弹窗reject随模块启停。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 jq Rewrite | mitm: edith.xiaohongshu.com,www.xiaohongshu.com,rec.xiaohongshu.com,so.xiaohongshu.com | risk: medium
+
+[URL Rewrite]
+^https://www\.xiaohongshu\.com/.*(surprisebox|marketing/box/trigger|guide/user_banner|ads/resource|hey_gallery) - reject-dict
+^https://edith\.xiaohongshu\.com/.*(surprisebox|marketing/box/trigger|note/guide) - reject-dict
+
+[Body Rewrite]
+^https://(edith|rec)\.xiaohongshu\.com/api/sns/v[0-9]+/(homefeed|localfeed|followfeed) http-response-jq 'def strong: ((.ads_info//null)!=null and .ads_info!={} and .ads_info!=[]) or .is_ads==true or ((.recommend.track_id//"")|contains("pgy")); if {{{feed}}} then (if (.data|type)=="array" then .data |= map(select(strong|not)) elif (.data.items|type)=="array" then .data.items |= map(select(strong|not)) else . end) else . end'
+^https://(edith|rec|www)\.xiaohongshu\.com/.*videofeed http-response-jq 'if {{{feed}}} then walk(if type=="array" then map(select(if type=="object" then ((has("ad") or has("order_cooperate"))|not) else true end)) else . end) else . end'
+^https://edith\.xiaohongshu\.com/.*system_service/splash_config http-response-jq 'if {{{splash}}} then walk(if type=="object" then (if has("ads_groups") then .ads_groups=[] else . end) | (if has("bidding_ads") then .bidding_ads=[] else . end) else . end) else . end'
+^https://edith\.xiaohongshu\.com/.*system_service/config http-response-jq 'if {{{splash}}} and (.data|type)=="object" then .data |= del(.splash,.loading_img) else . end'
+
+[MITM]
+hostname = %APPEND% edith.xiaohongshu.com, www.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com

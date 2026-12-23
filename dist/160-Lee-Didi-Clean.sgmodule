@@ -1,0 +1,18 @@
+#!name=Lee-Didi-Clean
+#!desc=滴滴精简版去广告（didichlean审计后砍越界项）。MitM仅res/conf/common三展示面主机，纯jq+MapLocal；不碰打车主API、代驾/货运网关、钱包/ddpay、行程中布局、IP通配与ASN阻断。
+#!author=J.A.R.V.I.S.
+#!arguments=banner:true,my:true
+#!arguments-desc=banner: 首页顶部横幅清理；my: 个人中心营销卡清理。活动/配置MapLocal随模块启停。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 jq Rewrite | mitm: res.xiaojukeji.com,conf.diditaxi.com.cn,common.diditaxi.com.cn | risk: medium
+
+[Map Local]
+^https://res\.xiaojukeji\.com/.*(getMulti|xpget|mget) data-type=json data="{}" status-code=200
+^https://conf\.diditaxi\.com\.cn/homepage/v[0-9]+/other/(fast|slow) data-type=json data="{}" status-code=200
+
+[Body Rewrite]
+^https://common\.diditaxi\.com\.cn/.*yuantu http-response-jq 'if {{{banner}}} then walk(if type=="array" then map(select(if type=="object" then (((.type//.cardType//"")|test("top_banner"))|not) else true end)) else . end) else . end'
+^https://common\.diditaxi\.com\.cn/.*usercenter/me http-response-jq 'if {{{my}}} then walk(if type=="array" then map(select(if type=="object" then (((.name//.title//"")|test("天天领福利|金融服务"))|not) else true end)) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% res.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn

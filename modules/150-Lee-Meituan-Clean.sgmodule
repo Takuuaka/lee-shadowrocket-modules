@@ -1,0 +1,21 @@
+#!name=Lee-Meituan-Clean
+#!desc=美团/美团外卖最小版去广告。MitM仅wmapi.meituan.com单主机MapLocal开屏配置，Rule拦广告上报域；图片CDN/apimobile主API不进MitM。wmapi与外卖业务同主机，隔离靠pattern锚定开屏路径。
+#!author=J.A.R.V.I.S.
+#!arguments=report_policy:REJECT
+#!arguments-desc=report_policy: 广告上报域名策略。开屏MapLocal随模块启停。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L2+L3 | mitm: wmapi.meituan.com | risk: medium
+
+[Rule]
+DOMAIN-SUFFIX,analytics.meituan.net,{{{report_policy}}}
+DOMAIN-SUFFIX,wmlog.meituan.com,{{{report_policy}}}
+DOMAIN-SUFFIX,mads.meituan.com,{{{report_policy}}}
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,{{{report_policy}}}
+DOMAIN-SUFFIX,dreport.meituan.net,{{{report_policy}}}
+DOMAIN-SUFFIX,report.meituan.net,{{{report_policy}}}
+
+[Map Local]
+^https://wmapi\.meituan\.com/api/v[0-9]+/(loadInfo|openscreen|startpicture) data-type=json data="{}" status-code=200
+
+[MITM]
+hostname = %APPEND% wmapi.meituan.com

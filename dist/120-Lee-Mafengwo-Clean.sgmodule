@@ -1,0 +1,21 @@
+#!name=Lee-Mafengwo-Clean
+#!desc=马蜂窝纯去广告。MitM仅mapi.mafengwo.cn单核心API主机、pattern收窄，Rule拦广告域，jq清个人页推广项；不含屏蔽更新/推送配置。零脚本零外发。
+#!author=J.A.R.V.I.S.
+#!arguments=profile:true,domain_policy:REJECT
+#!arguments-desc=profile: 个人页推广项jq开关；domain_policy: 广告域名策略。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L2+L3 | mitm: mapi.mafengwo.cn | risk: low-medium
+
+[Rule]
+DOMAIN-SUFFIX,advert.mafengwo.cn,{{{domain_policy}}}
+
+[URL Rewrite]
+^https://mapi\.mafengwo\.cn/(travelguide/)?ad(/|\?|$) - reject-dict
+^https://mapi\.mafengwo\.cn/ad/get_launch_ad_list/ - reject-dict
+^https://mapi\.mafengwo\.cn/widget/note/get_widget_note - reject-dict
+
+[Body Rewrite]
+^https://mapi\.mafengwo\.cn/user/profile/get_(list|profile) http-response-jq 'if {{{profile}}} then (if (.data.list|type)=="array" then .data.list |= map(select(.style!="inspire")) else . end) | (if (.data.user_info.daka_guide_info|type)=="object" then .data.user_info.daka_guide_info.is_show_tip=0 | .data.user_info.daka_guide_info.tip="" else . end) else . end'
+
+[MITM]
+hostname = %APPEND% mapi.mafengwo.cn

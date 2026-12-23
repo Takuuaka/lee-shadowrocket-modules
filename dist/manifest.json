@@ -1,5 +1,5 @@
 {
-  "rule_count": 26,
+  "rule_count": 51,
   "modules": {
     "00-Lee-Whitelist.sgmodule": {
       "version": "generated",
@@ -10,6 +10,66 @@
       "version": "0.2.0",
       "sha256": "5b9af95f3528bd8ec2dc79a0aa100fa920d2e0f99379f130c88979d4c18cd106",
       "mitm_hosts": []
+    },
+    "100-Lee-Umetrip-Splash.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "a6d29a838cc31cc68ace4d9bf0f3182178962bb15691a2742fab7321209767e6",
+      "mitm_hosts": [
+        "oss.umetrip.com",
+        "startup.umetrip.com",
+        "discardrp.umetrip.com"
+      ]
+    },
+    "110-Lee-2bulu-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "7ebf37044e9c9c5673b794824a9b89daaef438bc270ec1dc97b2c9da8211f161",
+      "mitm_hosts": [
+        "helper.2bulu.com"
+      ]
+    },
+    "120-Lee-Mafengwo-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "34a11ddbfc6fdae5c96df93aa7ad286724aa3b4d4cb1fc6f9a339f5655d68d4c",
+      "mitm_hosts": [
+        "mapi.mafengwo.cn"
+      ]
+    },
+    "130-Lee-iReader-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "04fb2cbe0468ee87d143d8a42872d4258ab12e679f9289b269676363b9deb6e4",
+      "mitm_hosts": [
+        "ih2.ireader.com"
+      ]
+    },
+    "140-Lee-QQMusic-Rules.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "4cdabfc3123d9c00ec6b6168f6b6a99cb2165aabc1755464de3eb86b01872584",
+      "mitm_hosts": []
+    },
+    "150-Lee-Meituan-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "e048eba3e80157e4ddc9451f1e976d18a9ff34794b4dce8e7033d76825c2d971",
+      "mitm_hosts": [
+        "wmapi.meituan.com"
+      ]
+    },
+    "160-Lee-Didi-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "42f29dcce032747c4e6c53b6e1be546d66ece076f5a71b3e11a311b88c72b7db",
+      "mitm_hosts": [
+        "res.xiaojukeji.com",
+        "conf.diditaxi.com.cn",
+        "common.diditaxi.com.cn"
+      ]
+    },
+    "170-Lee-Qunar-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "ed84c556e82151fa6a1a9d1f438049574cb8570fed80cd43367a8f6b91c97318",
+      "mitm_hosts": [
+        "homefront.qunar.com",
+        "qde.qunar.com",
+        "client.qunar.com"
+      ]
     },
     "20-Lee-Param-Clean.sgmodule": {
       "version": "0.2.0",
@@ -27,6 +87,53 @@
       "sha256": "a58f9f1ed97e0067af3e289137e6f7220a301ba46f49b330e942a4c88b4f7abc",
       "mitm_hosts": [
         "gql-fed.reddit.com"
+      ]
+    },
+    "40-Lee-Amap-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "584d1a6917c8ff51d0a185626d7d2293b2523076df1e038ecfc452bf3a19be25",
+      "mitm_hosts": [
+        "m5.amap.com",
+        "oss.amap.com",
+        "sns.amap.com"
+      ]
+    },
+    "50-Lee-Xiaohongshu-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "57e670323ab46fbedcd101a7cdbe6b414600d8b22585a80202a630aeb18c5703",
+      "mitm_hosts": [
+        "edith.xiaohongshu.com",
+        "www.xiaohongshu.com",
+        "rec.xiaohongshu.com",
+        "so.xiaohongshu.com"
+      ]
+    },
+    "60-Lee-Ctrip-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "ddbaad76fac8658732fdb2401444deea8d0d2c4c611d3fe2916c6627f7d5bb9e",
+      "mitm_hosts": [
+        "m.ctrip.com"
+      ]
+    },
+    "70-Lee-Moji-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "03ef870cc1948eeb6c11d5ad05f3c0d1a16837b012d964f8dc37f2c1792f63e0",
+      "mitm_hosts": [
+        "mme.api.moji.com"
+      ]
+    },
+    "80-Lee-Bilibili-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "054ffe4209bc6cbbac3b316dd29833d0b9638cb6bb54116236125a3e5aa42abc",
+      "mitm_hosts": [
+        "app.bilibili.com"
+      ]
+    },
+    "90-Lee-Beike-Clean.sgmodule": {
+      "version": "0.1.0",
+      "sha256": "95afe0d5a735dea9f4363322354f453652a7be91a27fd91254cc912a16b0e535",
+      "mitm_hosts": [
+        "apps.api.ke.com"
       ]
     }
   }

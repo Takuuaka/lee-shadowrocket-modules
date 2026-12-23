@@ -1,0 +1,16 @@
+#!name=Lee-2bulu-Clean
+#!desc=两步路纯jq去广告。MitM仅helper.2bulu.com单主机，只删广告配置键与开屏/弹窗/通用广告接口，不碰会员状态字段与内容接口。注：两步路VIP权益含去广告，是否启用由Lee确认付费边界。
+#!author=J.A.R.V.I.S.
+#!arguments=entrance:true
+#!arguments-desc=entrance: 入口配置ad键清理开关。开屏/弹窗随模块启停。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 jq Rewrite | mitm: helper.2bulu.com | risk: low-medium
+
+[Map Local]
+^https://helper\.2bulu\.com/.*(getSplash|advert/getUniversalAd|adConfig/get|getPopInfo) data-type=json data="{}" status-code=200
+
+[Body Rewrite]
+^https://helper\.2bulu\.com/.*getAppEntranceConfig http-response-jq 'if {{{entrance}}} then walk(if type=="object" and (.configData|type)=="string" then (. as $orig | try (.configData |= ((fromjson | del(.adPlatform,.adsConfig,.adSplashShowTypeWhenHotStart,.showMeBaiHeAdView,.od_adsType) | with_entries(select(.key|test("^adIntertitial")|not))) | tojson)) catch $orig) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% helper.2bulu.com

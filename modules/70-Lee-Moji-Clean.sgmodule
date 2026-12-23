@@ -1,0 +1,18 @@
+#!name=Lee-Moji-Clean
+#!desc=墨迹天气纯去广告，与会员解锁样本完全分离。域名层拦开屏/广告域，MitM仅mme.api.moji.com单主机jq清入口推广区；不含工具区/社区/短视频净化，未证实域名不加。
+#!author=J.A.R.V.I.S.
+#!arguments=entrance:true,domain_policy:REJECT
+#!arguments-desc=entrance: 入口列表推广区jq开关；domain_policy: 广告域名策略。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L2+L3 | mitm: mme.api.moji.com | risk: low-medium
+
+[Rule]
+DOMAIN,ad.api.moji.com,{{{domain_policy}}}
+DOMAIN,adlaunch.moji.com,{{{domain_policy}}}
+DOMAIN,ads.mojicdn.com,{{{domain_policy}}}
+
+[Body Rewrite]
+^https://mme\.api\.moji\.com/json/entrance/list(\?|$) http-response-jq 'if {{{entrance}}} then walk(if type=="array" then map(select(if type=="object" then (((.name//.title//.regionName//"")|test("banner|灯泡";"i"))|not) else true end)) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% mme.api.moji.com

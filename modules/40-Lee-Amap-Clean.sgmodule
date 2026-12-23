@@ -1,0 +1,25 @@
+#!name=Lee-Amap-Clean
+#!desc=高德地图纯去广告子集。MitM仅m5/oss/sns三个精确主机，纯jq+reject-dict零脚本零外发；不含跨App规则、天气/消息等功能整拒、白名单极简。开屏有缓存，启用后清一次App缓存冷启动验证。
+#!author=J.A.R.V.I.S.
+#!arguments=splash:true,home:true,search:true,poi:true,navi:true,ad_policy:REJECT
+#!arguments-desc=splash/home/search/poi/navi: 各场景jq开关；ad_policy: 开屏实时/广告域名策略。打车/aocs/我的页激进项未纳入。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 jq Rewrite | mitm: m5.amap.com,oss.amap.com,sns.amap.com | risk: medium
+
+[Rule]
+DOMAIN,amap-aos-info-nogw.amap.com,{{{ad_policy}}}
+DOMAIN,optimus-ads.amap.com,{{{ad_policy}}}
+
+[URL Rewrite]
+^https://oss\.amap\.com/.*/banner/lists - reject-dict
+^https://sns\.amap\.com/.*/msgbox/pull_mp - reject-dict
+
+[Body Rewrite]
+^https://m5\.amap\.com/ws/valueadded/alimama/splash_screen http-response-jq 'if {{{splash}}} and (.data.ad|type)=="array" then .data.ad |= map((if (.set|type)=="object" and (.set.setting|type)=="object" then .set.setting.display_time=0 else . end) | (if (.creative|type)=="array" then .creative |= map(if type=="object" then .start_time=4102444800 | .end_time=4102444800 else . end) else . end)) else . end'
+^https://m5\.amap\.com/ws/faas/amap-navigation/main-page http-response-jq 'if {{{home}}} then walk(if type=="array" then map(select(if type=="object" then (((.dataKey//"")|test("ad|banner|coupon|activity";"i"))|not) else true end)) else . end) else . end'
+^https://m5\.amap\.com/shield/search_poi/sug http-response-jq 'if {{{search}}} then walk(if type=="object" and (.tip_list|type)=="array" then .tip_list |= map(select((((.tip.result_type//.result_type//"")|test("^(ad|poi_ad)$"))|not))) else . end) else . end'
+^https://m5\.amap\.com/shield/search/poi/detail http-response-jq 'if {{{poi}}} and (.data.modules|type)=="object" then .data.modules |= with_entries(select(.key | test("CouponBanner|adStore|operation_banner|Rec$|goods|banner";"i") | not)) else . end'
+^https://m5\.amap\.com/.*(routeInfo|routePlan) http-response-jq 'if {{{navi}}} then walk(if type=="array" then map(select(if type=="object" then (((.dynamic_id_s//"")|test("^ads-[0-9]+$"))|not) else true end)) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% m5.amap.com, oss.amap.com, sns.amap.com

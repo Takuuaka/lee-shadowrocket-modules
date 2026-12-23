@@ -1,0 +1,12 @@
+#!name=Lee-Umetrip-Splash
+#!desc=航旅纵横只加开屏层：拦开屏素材与旧开屏接口，MitM三主机封顶，无脚本。深度精简需protobuf二进制脚本且与值机/行程同网关，不做。首页轮播可能同走素材路径，误杀时关本模块对照。
+#!author=J.A.R.V.I.S.
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 URL Rewrite | mitm: oss.umetrip.com,startup.umetrip.com,discardrp.umetrip.com | risk: low
+
+[URL Rewrite]
+^https://oss\.umetrip\.com/fs/advert/polite - reject-200
+^https://(startup|discardrp)\.umetrip\.com/gateway/api/umetrip/native - reject-dict
+
+[MITM]
+hostname = %APPEND% oss.umetrip.com, startup.umetrip.com, discardrp.umetrip.com

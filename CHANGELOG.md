@@ -2,6 +2,11 @@
 
 版本规则：模块各自语义化版本写在文件头 `# version:`；仓库发布打 tag `vYYYY.MM.DD`（托管后），dist/manifest.json 记录每模块版本与 sha256。
 
+## 2026-12-23 逐 App 模块 v0.1.0（40–170）
+- 新增 14 个自写模块：高德/小红书/携程/墨迹/B站纯去广告/贝壳/航旅纵横开屏/两步路/马蜂窝/掌阅/QQ音乐Rule-only/美团/滴滴精简/去哪儿。全部样本回原仓审计后思想重写，纯 jq/Map Local/Rule，零远程脚本。
+- 不加：YouTubeNoAds（付费解锁+外发 Worker+通配 MitM）、抖音 MitM 版（pinning fail-closed）、航旅深度精简。
+- tests/test-jq.py 新增 jq 行为测试。
+
 ## 2026-12-23 骨架 v0.2.0
 - 仓库骨架建立：modules/scripts/rules/docs/tools/tests/dist。
 - 4 模板参数化升级：Whitelist policy、Tracker-Guard 双策略、Param-Clean sites 站点组、Reddit mode 开关。

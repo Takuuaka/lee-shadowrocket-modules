@@ -10,7 +10,9 @@
 6. **登记**：README 索引 + CHANGELOG + 版本号；证书固定 App 无解，不做 pinning 绕过，记录放弃。
 
 ## 已定取舍
-- **YouTube**：不自写。需要时评估 Maasea 成熟版裁剪（关 PiP/后台等付费向参数，核查 initplayback 不外发第三方 Worker，固定 commit 审计后本地化）。
+- **YouTube**：不加（2026-12-23 审计实锤：Maasea/iab0x00 版 PiP/后台/下载无开关解锁、initplayback 外发作者 Cloudflare Worker、*.googlevideo.com 通配 MitM、master 远程脚本；裁剪等于维护 protobuf fork，不做）。
 - **X**：暂缓。原生无成熟模块、维护重；Param-Clean 已覆盖 x.com 参数清理，信息流广告先用网页版或接受。
 - **Safari**：不用 Shadowrocket MitM 注入做元素隐藏，换 Content Blocker（AdGuard for Safari / Wipr 2 / 1Blocker），与本仓分工。
 - **Reddit**：已自写（30 号），试点验证后决定是否长期开 MitM 单主机。
+- **抖音**：不加 MitM 版（通配主 API 域、证书固定可能 fail-closed、只拦独立广告接口收益不完整）；域名子集与 JARVIS-AdBlock 比对后只补缺失精确域。
+- **待办**：B站二期（api/live 主机、gRPC 不做）；贝壳 feed 黑名单（待抓包 cardType）；墨迹 advertising_goods 精确主机与 fcard/vdo 等域名证实；QQ音乐开屏 MitM 二档（确认开屏仍在再开，免费听兼容）；小红书 rec/so 与 QUIC 规则按设备实测；高德打车/aocs/profile 激进项、info.amap.com 抓包确认；航旅深度精简不做；美团 brand_material/marketing_push 默认关项实测；滴滴 dynamic_conf/feeds 默认关项。

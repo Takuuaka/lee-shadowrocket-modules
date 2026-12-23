@@ -1,0 +1,20 @@
+#!name=Lee-Bilibili-Clean
+#!desc=B站纯去广告一期：开屏/信息流/活动推广。MitM仅app.bilibili.com单主机，jq+MapLocal零脚本；不含会员伪造/皮肤/空降助手外发/CDN与HTTPDNS改造/gRPC清理。开屏有缓存，清缓存验证。
+#!author=J.A.R.V.I.S.
+#!arguments=feed:true,story:true
+#!arguments-desc=feed: 首页信息流广告过滤；story: 竖屏信息流广告过滤。开屏/活动随模块启停。
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 jq Rewrite | mitm: app.bilibili.com | risk: medium
+
+[Map Local]
+^https://app\.bilibili\.com/x/v2/splash/(list|show) data-type=json data="{\"code\":0,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"show\":[],\"list\":[]}}" status-code=200
+
+[URL Rewrite]
+^https://app\.bilibili\.com/x/(resource/top/activity|v2/patch/tab) - reject-dict
+
+[Body Rewrite]
+^https://app\.bilibili\.com/x/v2/feed/index(\?|$) http-response-jq 'if {{{feed}}} and (.data.items|type)=="array" then .data.items |= map(select((((.ad_info//null)!=null and .ad_info!={}) or ((.banner_item//null)!=null and .banner_item!={}))|not)) else . end'
+^https://app\.bilibili\.com/x/v2/feed/index/story http-response-jq 'if {{{story}}} then walk(if type=="array" then map(select(if type=="object" then (((.card_goto//"")|test("^vertical_ad"))|not) else true end)) else . end) else . end'
+
+[MITM]
+hostname = %APPEND% app.bilibili.com

@@ -1,0 +1,15 @@
+#!name=Lee-Qunar-Clean
+#!desc=去哪儿开屏去广告，零jq零脚本。MitM三主机只命中开屏接口，pitcher靠qrt=p_splashAd精确参数隔离；搜索/订单/支付主机不在名单。只治开屏，清缓存冷启动验证。
+#!author=J.A.R.V.I.S.
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 Map Local | mitm: homefront.qunar.com,qde.qunar.com,client.qunar.com | risk: low
+
+[Map Local]
+^https://homefront\.qunar\.com/front/splash/ad(\?|$) data-type=json data="{}" status-code=200
+
+[URL Rewrite]
+^https://qde\.qunar\.com/preload(\?|$) - reject-200
+^https://client\.qunar\.com/pitcher-proxy\?([^&]*&)*qrt=p_splashAd(&|$) - reject-dict
+
+[MITM]
+hostname = %APPEND% homefront.qunar.com, qde.qunar.com, client.qunar.com

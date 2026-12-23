@@ -1,0 +1,13 @@
+#!name=Lee-iReader-Clean
+#!desc=掌阅纯去广告零脚本。MitM仅ih2.ireader.com单主机，只拒三条广告路径；不含图片CDN拦截与任何解锁。接口多年未变可能已失效，启用后看日志是否命中，零命中可关。
+#!author=J.A.R.V.I.S.
+# version: 0.1.0 (2026-12-23, 首版自写，样本审计后思想重写)
+# layer: L3 URL Rewrite | mitm: ih2.ireader.com | risk: low
+
+[URL Rewrite]
+^https://ih2\.ireader\.com/zyapi/bookstore/ad/ - reject-dict
+^https://ih2\.ireader\.com/zyapi/self/screen/ad - reject-dict
+^https://ih2\.ireader\.com/zycl/api/ad/ - reject-dict
+
+[MITM]
+hostname = %APPEND% ih2.ireader.com
