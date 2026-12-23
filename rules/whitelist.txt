@@ -1,0 +1,11 @@
+# 白名单单一数据源：domain | match(suffix/domain) | date | reason
+# 构建工具由此生成 modules/00-Lee-Whitelist.sgmodule 与 dist/smartdns-whitelist.txt
+# 只收已实测误杀；新增必须写日期与原因，禁止预加整类域名。
+gleam.io | suffix | 2026-12-14 | 上游 DOMAIN-SUFFIX REJECT 误杀
+video.qq.com | domain | 2026-12-23 | 腾讯视频正片域名放行
+v.qq.com | domain | 2026-12-23 | 腾讯视频正片域名放行
+getui.com | suffix | 2026-12-23 | 个推推送实测误杀（Dessmann）
+getui.net | suffix | 2026-12-23 | 个推推送实测误杀
+gepush.com | suffix | 2026-12-23 | 个推推送实测误杀
+dsmxp.com | suffix | 2026-12-23 | Dessmann 相关域名放行
+iproyal.com | suffix | 2026-12-21 | 双层全域拦截误杀官网/控制台

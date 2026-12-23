@@ -1,0 +1,13 @@
+#!name=Lee-Param-Clean
+#!desc=限定域名追踪参数清理。MitM仅5个精确主机，拒绝hostname=*全网解密。脚本本地固定版本、零网络、零日志、fail-open；含签名/OAuth参数整条不改，联盟参数ref/tag默认保留。
+#!author=J.A.R.V.I.S.
+#!arguments=sites:youtube+x+instagram+spotify
+#!arguments-desc=sites: 启用站点组（youtube/x/instagram/spotify，+分隔）；删掉某组即关闭该站清理。MitM主机表为并集，关站后可同步删对应hostname以缩小解密面。
+# version: 0.2.0 (2026-12-23, 参数化升级)
+# layer: L4 脚本层 | mitm: www.youtube.com,youtu.be,x.com,www.instagram.com,open.spotify.com | risk: medium
+
+[Script]
+param-clean = type=http-request, pattern=^https://(www\.)?(youtube\.com|youtu\.be|x\.com|instagram\.com|open\.spotify\.com)/, requires-body=0, script-path=https://raw.githubusercontent.com/Takuuaka/lee-shadowrocket-modules/main/scripts/param-clean.js, argument="sites={{{sites}}}", timeout=5
+
+[MITM]
+hostname = %APPEND% www.youtube.com, youtu.be, x.com, www.instagram.com, open.spotify.com

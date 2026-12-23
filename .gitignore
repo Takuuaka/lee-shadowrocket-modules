@@ -1,0 +1,12 @@
+# 证书与密钥永不进仓
+*.p12
+*.pem
+*.key
+*.crt
+ca-*
+# 本地私有配置（节点/订阅）不进模块仓
+*.conf
+# 构建产物保留 manifest，dist 其余可由 build.py 再生
+__pycache__/
+pilot-*/
+pilot-*.zip

@@ -1,0 +1,11 @@
+# HTTPDNS / 公共 DoH 守卫子集（骨架种子表，非全量）
+# 全量表由构建管线从已审计上游（blackmatrix7 BlockHttpDNS 等）生成并过缩水护栏后替换本文件。
+# 永不加入自有 DoH（evertrail.top:8843）。
+DOMAIN-SUFFIX,httpdns.alicdn.com
+DOMAIN-SUFFIX,httpdns.aliyuncs.com
+DOMAIN,httpdns.bcelive.com
+DOMAIN-SUFFIX,dns.weixin.qq.com
+DOMAIN-SUFFIX,doh.pub
+DOMAIN-SUFFIX,dns.alidns.com
+DOMAIN-SUFFIX,cloudflare-dns.com
+DOMAIN-SUFFIX,dns.google

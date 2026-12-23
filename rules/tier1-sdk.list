@@ -1,0 +1,13 @@
+# Tier1 广告/归因 SDK 种子表（骨架示例）
+# 定位：只补 DNS 层漏的（IP 直连/SNI 兜底），不与 JARVIS-AdBlock 35 万域名重复叠全量。
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,googlesyndication.com
+DOMAIN-SUFFIX,googleadservices.com
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
+DOMAIN-SUFFIX,gdt.qq.com
+DOMAIN-SUFFIX,adnxs.com
+DOMAIN-SUFFIX,adsrvr.org
+DOMAIN-SUFFIX,criteo.com
+DOMAIN-SUFFIX,taboola.com
+DOMAIN-SUFFIX,outbrain.com
+# 默认不拦：sentry.io/crashlytics 崩溃上报、风控指纹、app.link 深链归因。

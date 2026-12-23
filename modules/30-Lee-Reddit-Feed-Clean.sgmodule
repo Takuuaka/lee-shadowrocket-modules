@@ -1,0 +1,13 @@
+#!name=Lee-Reddit-Feed-Clean
+#!desc=MitM仅gql-fed.reddit.com单主机。删GraphQL信息流广告节点（adPayload/AdPost等服务端显式字段），保留分页cursor，解析失败fail-open。脚本本地固定版本、零外发，绝不远程订阅（请求带登录态）。
+#!author=J.A.R.V.I.S.
+#!arguments=mode:strip
+#!arguments-desc=mode: strip=删广告节点；off=脚本直通（排障时不卸模块快速对照）。
+# version: 0.2.0 (2026-12-23, 参数化升级)
+# layer: L4 脚本层 | mitm: gql-fed.reddit.com | risk: medium
+
+[Script]
+reddit-clean = type=http-response, pattern=^https://gql-fed\.reddit\.com/, requires-body=1, max-size=2097152, script-path=Scripts/reddit-feed-clean.js, argument="mode={{{mode}}}", timeout=10
+
+[MITM]
+hostname = %APPEND% gql-fed.reddit.com

@@ -1,0 +1,25 @@
+#!name=Lee-Whitelist
+#!desc=最高优先级误杀放行表。必须排在所有去广告模块之前（模块规则先于配置匹配）。本文件由 tools/build.py 从 rules/whitelist.txt 生成，勿手改。
+#!author=J.A.R.V.I.S.
+#!arguments=policy:DIRECT
+#!arguments-desc=policy: 放行策略，默认 DIRECT；如需走代理改 PROXY（全表统一）。
+# version: generated (源: rules/whitelist.txt)
+# layer: L0 白名单 | mitm: none | risk: low
+
+[Rule]
+# 2026-12-14 上游 DOMAIN-SUFFIX REJECT 误杀
+DOMAIN-SUFFIX,gleam.io,{{{policy}}}
+# 2026-12-23 腾讯视频正片域名放行
+DOMAIN,video.qq.com,{{{policy}}}
+# 2026-12-23 腾讯视频正片域名放行
+DOMAIN,v.qq.com,{{{policy}}}
+# 2026-12-23 个推推送实测误杀（Dessmann）
+DOMAIN-SUFFIX,getui.com,{{{policy}}}
+# 2026-12-23 个推推送实测误杀
+DOMAIN-SUFFIX,getui.net,{{{policy}}}
+# 2026-12-23 个推推送实测误杀
+DOMAIN-SUFFIX,gepush.com,{{{policy}}}
+# 2026-12-23 Dessmann 相关域名放行
+DOMAIN-SUFFIX,dsmxp.com,{{{policy}}}
+# 2026-12-21 双层全域拦截误杀官网/控制台
+DOMAIN-SUFFIX,iproyal.com,{{{policy}}}

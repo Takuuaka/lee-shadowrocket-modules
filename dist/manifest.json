@@ -1,0 +1,33 @@
+{
+  "rule_count": 26,
+  "modules": {
+    "00-Lee-Whitelist.sgmodule": {
+      "version": "generated",
+      "sha256": "6544bae6aeafa8273d9ee994dac6a251f8127b1fb7df109b77afefdb64917131",
+      "mitm_hosts": []
+    },
+    "10-Lee-Tracker-Guard.sgmodule": {
+      "version": "0.2.0",
+      "sha256": "5b9af95f3528bd8ec2dc79a0aa100fa920d2e0f99379f130c88979d4c18cd106",
+      "mitm_hosts": []
+    },
+    "20-Lee-Param-Clean.sgmodule": {
+      "version": "0.2.0",
+      "sha256": "4c1a7515d7520f85a0e949851c241ed3785533f9edbea1fbfac256f8abd48a3a",
+      "mitm_hosts": [
+        "www.youtube.com",
+        "youtu.be",
+        "x.com",
+        "www.instagram.com",
+        "open.spotify.com"
+      ]
+    },
+    "30-Lee-Reddit-Feed-Clean.sgmodule": {
+      "version": "0.2.0",
+      "sha256": "a58f9f1ed97e0067af3e289137e6f7220a301ba46f49b330e942a4c88b4f7abc",
+      "mitm_hosts": [
+        "gql-fed.reddit.com"
+      ]
+    }
+  }
+}

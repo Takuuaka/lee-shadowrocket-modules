@@ -1,0 +1,31 @@
+#!name=Lee-Tracker-Guard
+#!desc=无MitM。HTTPDNS守卫迫使App回退系统DNS让SmartDNS anti-AD生效 + Tier1广告SDK SNI兜底。不叠全量大表。规则全量版由rules/httpdns.list与tier1-sdk.list构建生成。
+#!author=J.A.R.V.I.S.
+#!arguments=httpdns_policy:REJECT,sdk_policy:REJECT
+#!arguments-desc=httpdns_policy: HTTPDNS守卫策略（REJECT=迫使回退系统DNS）；sdk_policy: Tier1广告SDK策略。改DIRECT即单项关闭。
+# version: 0.2.0 (2026-12-23, 参数化升级)
+# layer: L2 客户端域名层 | mitm: none | risk: low-medium
+
+[Rule]
+# --- HTTPDNS 守卫（种子表与 rules/httpdns.list 同步，构建时校验一致）---
+DOMAIN-SUFFIX,httpdns.alicdn.com,{{{httpdns_policy}}}
+DOMAIN-SUFFIX,httpdns.aliyuncs.com,{{{httpdns_policy}}}
+DOMAIN,httpdns.bcelive.com,{{{httpdns_policy}}}
+DOMAIN-SUFFIX,dns.weixin.qq.com,{{{httpdns_policy}}}
+DOMAIN-SUFFIX,doh.pub,{{{httpdns_policy}}}
+DOMAIN-SUFFIX,dns.alidns.com,{{{httpdns_policy}}}
+DOMAIN-SUFFIX,cloudflare-dns.com,{{{httpdns_policy}}}
+DOMAIN-SUFFIX,dns.google,{{{httpdns_policy}}}
+# 注意：自有 DoH evertrail.top:8843 永不拦截。
+
+# --- Tier1 广告/归因 SDK（种子表与 rules/tier1-sdk.list 同步）---
+DOMAIN-SUFFIX,doubleclick.net,{{{sdk_policy}}}
+DOMAIN-SUFFIX,googlesyndication.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,googleadservices.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,gdt.qq.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,adnxs.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,adsrvr.org,{{{sdk_policy}}}
+DOMAIN-SUFFIX,criteo.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,taboola.com,{{{sdk_policy}}}
+DOMAIN-SUFFIX,outbrain.com,{{{sdk_policy}}}

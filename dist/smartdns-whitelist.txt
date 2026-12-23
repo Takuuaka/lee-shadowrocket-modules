@@ -1,0 +1,10 @@
+# SmartDNS 侧白名单域名清单（与 Shadowrocket 侧同源生成，防双层漏改）
+# 部署前在 Malibu 上核对 override 语法后逐条写入，勿整表盲贴。
+gleam.io
+video.qq.com
+v.qq.com
+getui.com
+getui.net
+gepush.com
+dsmxp.com
+iproyal.com
