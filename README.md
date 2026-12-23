@@ -2,7 +2,7 @@
 
 记录人：J.A.R.V.I.S. · 建于 2026-12-23 · 状态：public 仓链接订阅版（dist/ 为订阅产物）
 
-定位：只装 Lee 自己审计过的模块。域名大表与分流不在本仓（SmartDNS anti-AD + JARVIS-AdBlock 354k + 34 分类已覆盖），本仓补的是白名单、HTTPDNS 守卫、逐 App 第一方广告与参数清理——小而精、逐个可开关、脚本零外发。
+定位：只装 Lee 自己审计过的模块。两种订阅形态：**融合版一个链接**（`dist/Lee-All-in-One.sgmodule`，18 模块合并）或**分模块版 18 个链接**（逐个开关）；二选一，勿同时启用。域名大表与分流不在本仓（SmartDNS anti-AD + JARVIS-AdBlock 354k + 34 分类已覆盖），本仓补的是白名单、HTTPDNS 守卫、逐 App 第一方广告与参数清理——小而精、逐个可开关、脚本零外发。
 
 ## 模块索引
 
@@ -31,6 +31,25 @@
 
 参数化：每个模块带 `#!arguments` 开关（策略/站点组/mode），改参数不改文件；`mode=off`、策略改 DIRECT 可单项关闭排障。
 
+## 融合版 vs 分模块版
+
+融合版订阅（一个链接，日常推荐）：
+
+- https://raw.githubusercontent.com/Takuuaka/lee-shadowrocket-modules/main/dist/Lee-All-in-One.sgmodule
+
+由 `tools/build.py` 从分模块单一数据源生成（勿手改融合产物）：合并 18 模块的 [Rule]/[URL Rewrite]/[Map Local]/[Body Rewrite]/[Script]，白名单规则最前，MitM hostname 去重合并为全集 30 个主机 `%APPEND%`，参数按 App 命名空间化（`amap_splash`/`xhs_feed`/`whitelist_policy` 等，防同名冲突），`master` 总开关串联全部 jq 清理（`master:false` = jq 全直通；Rule 策略与 Rewrite/Map Local 无参数化开关，彻底关停用模块开关）。脚本 script-path 指向同仓 `scripts/` raw。
+
+| | 融合版 | 分模块版 |
+|---|---|---|
+| 订阅 | 1 个链接，更新一次到位 | 18 个链接，逐个添加 |
+| 开关 | 参数子开关（各 App jq/策略）；整模块一键启停 | 每 App 独立模块开关 |
+| MitM 解密面 | 30 主机全集一次全开 | 只开启用模块的主机，可逐个加 |
+| 误杀排障 | 难定位到 App，靠关子开关二分 | 关单个模块即对照，定位快 |
+| 适用 | 日常稳定使用 | 首次逐个验证、排障、只用其中几个 App |
+
+建议用法：先用分模块版逐个启用验证一周（或至少逐 App 冷启动/登录/下单过一遍），稳定后切融合版日常用；出误杀时关融合版、开分模块逐个对照定位。**融合版与分模块版不要同时启用**（规则与 MitM 重复）。两步路 VIP 含去广告、QQ音乐免费听改 `qqmusic_policy:DIRECT` 等注意事项同分模块版。
+
+
 ## 目录
 
 ```
@@ -39,7 +58,7 @@ scripts/   本地 JS（固定版本、零网络、fail-open；禁止远程 scrip
 rules/     whitelist.txt（单一数据源）/ httpdns.list / tier1-sdk.list
 docs/      模块规范、安全规范、审计清单、逐 App 接入流程
 tools/     build.py（生成+校验+manifest+缩水护栏）
-tests/     test-scripts.js（行为测试，node 直接跑）
+tests/     test-scripts.js / test-jq.py / test-fusion.py（融合版与分模块并集一致性）
 dist/      构建产物（发布副本 + manifest.json + SmartDNS 白名单清单）
 ```
 
@@ -50,6 +69,7 @@ python3 tools/build.py            # 生成白名单、校验、产出 dist/ 与 
 python3 tools/build.py --check-only
 node tests/test-scripts.js        # 脚本行为测试（fail-open/参数开关）
 python3 tests/test-jq.py          # jq 行为测试（过滤/fail-open，需系统 jq）
+python3 tests/test-fusion.py      # 融合版校验（规则/hostname 与分模块并集一致）
 ```
 
 护栏：新构建规则总数 < 上次 manifest 的 90% 时拒绝覆盖 dist（last-good 保留）；校验禁 [General]、禁 MitM 通配、禁远程脚本、禁脚本网络/Cookie API、参数声明与占位符必须对应、Tracker-Guard 种子表与 rules/*.list 必须一致。
@@ -58,9 +78,9 @@ python3 tests/test-jq.py          # jq 行为测试（过滤/fail-open，需系�
 
 无远程 JS、无 Cookie 捕获、无绕过付费/会员解锁、无 Token 注入；MitM 主机精确清单、永不通配；金融/支付/工作域名永不纳入；证书模块本地自建、永不进仓；外部样本只学手法思想重写（上游多无许可证）。
 
-## 订阅链接（Shadowrocket 配置 → 模块 → + 粘贴）
+## 分模块订阅链接（Shadowrocket 配置 → 模块 → + 粘贴）
 
-按编号顺序添加，00 白名单必须最前：
+与融合版二选一。按编号顺序添加，00 白名单必须最前：
 
 - https://raw.githubusercontent.com/Takuuaka/lee-shadowrocket-modules/main/dist/00-Lee-Whitelist.sgmodule
 - https://raw.githubusercontent.com/Takuuaka/lee-shadowrocket-modules/main/dist/10-Lee-Tracker-Guard.sgmodule

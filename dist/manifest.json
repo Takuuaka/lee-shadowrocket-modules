@@ -135,6 +135,43 @@
       "mitm_hosts": [
         "apps.api.ke.com"
       ]
+    },
+    "Lee-All-in-One.sgmodule": {
+      "version": "generated",
+      "sha256": "958202b693fff7531bdd62f1209f5349912e741434042ef3f25893c7650a3e87",
+      "mitm_hosts": [
+        "www.youtube.com",
+        "youtu.be",
+        "x.com",
+        "www.instagram.com",
+        "open.spotify.com",
+        "gql-fed.reddit.com",
+        "m5.amap.com",
+        "oss.amap.com",
+        "sns.amap.com",
+        "edith.xiaohongshu.com",
+        "www.xiaohongshu.com",
+        "rec.xiaohongshu.com",
+        "so.xiaohongshu.com",
+        "m.ctrip.com",
+        "mme.api.moji.com",
+        "app.bilibili.com",
+        "apps.api.ke.com",
+        "oss.umetrip.com",
+        "startup.umetrip.com",
+        "discardrp.umetrip.com",
+        "helper.2bulu.com",
+        "mapi.mafengwo.cn",
+        "ih2.ireader.com",
+        "wmapi.meituan.com",
+        "res.xiaojukeji.com",
+        "conf.diditaxi.com.cn",
+        "common.diditaxi.com.cn",
+        "homefront.qunar.com",
+        "qde.qunar.com",
+        "client.qunar.com"
+      ],
+      "fusion_of": 18
     }
   }
 }

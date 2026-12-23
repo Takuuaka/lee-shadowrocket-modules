@@ -1,0 +1,157 @@
+#!name=Lee-All-in-One
+#!desc=18 个自用模块融合版：一个链接订阅全部。白名单规则最前；参数按 App 命名空间化（amap_splash 等），master 总开关控制全部 jq 清理。MitM 主机为全集，解密面比分模块逐个启用大；误杀排障时切回分模块版逐个对照。本文件由 tools/build.py 从分模块生成，勿手改。分模块版保留不删，勿与融合版同时启用（规则重复）。
+#!author=J.A.R.V.I.S.
+#!arguments=master:true,whitelist_policy:DIRECT,tracker_httpdns_policy:REJECT,tracker_sdk_policy:REJECT,param_sites:youtube+x+instagram+spotify,reddit_mode:strip,amap_splash:true,amap_home:true,amap_search:true,amap_poi:true,amap_navi:true,amap_ad_policy:REJECT,xhs_feed:true,xhs_splash:true,ctrip_splash:true,ctrip_popup:true,ctrip_waterfall:true,ctrip_tracking:REJECT,ctrip_gateway:DIRECT,moji_entrance:true,moji_domain_policy:REJECT,bili_feed:true,bili_story:true,beike_home:true,bulu_entrance:true,mafengwo_profile:true,mafengwo_domain_policy:REJECT,qqmusic_policy:REJECT,meituan_report_policy:REJECT,didi_banner:true,didi_my:true
+#!arguments-desc=master: jq 清理总开关（false=全部 jq 直通，Rule/Rewrite/MapLocal 不受影响，彻底关停用模块开关）；其余参数为各 App 子开关/策略，命名空间前缀见 README，语义同分模块版。
+# version: generated (源: modules/*.sgmodule 单一数据源)
+# layer: L0-L4 融合 | mitm: 全集主机见 [MITM] | risk: medium
+
+[Rule]
+# --- 00-Lee-Whitelist.sgmodule ---
+# 2026-12-14 上游 DOMAIN-SUFFIX REJECT 误杀
+DOMAIN-SUFFIX,gleam.io,{{{whitelist_policy}}}
+# 2026-12-23 腾讯视频正片域名放行
+DOMAIN,video.qq.com,{{{whitelist_policy}}}
+# 2026-12-23 腾讯视频正片域名放行
+DOMAIN,v.qq.com,{{{whitelist_policy}}}
+# 2026-12-23 个推推送实测误杀（Dessmann）
+DOMAIN-SUFFIX,getui.com,{{{whitelist_policy}}}
+# 2026-12-23 个推推送实测误杀
+DOMAIN-SUFFIX,getui.net,{{{whitelist_policy}}}
+# 2026-12-23 个推推送实测误杀
+DOMAIN-SUFFIX,gepush.com,{{{whitelist_policy}}}
+# 2026-12-23 Dessmann 相关域名放行
+DOMAIN-SUFFIX,dsmxp.com,{{{whitelist_policy}}}
+# 2026-12-21 双层全域拦截误杀官网/控制台
+DOMAIN-SUFFIX,iproyal.com,{{{whitelist_policy}}}
+# --- 10-Lee-Tracker-Guard.sgmodule ---
+# --- HTTPDNS 守卫（种子表与 rules/httpdns.list 同步，构建时校验一致）---
+DOMAIN-SUFFIX,httpdns.alicdn.com,{{{tracker_httpdns_policy}}}
+DOMAIN-SUFFIX,httpdns.aliyuncs.com,{{{tracker_httpdns_policy}}}
+DOMAIN,httpdns.bcelive.com,{{{tracker_httpdns_policy}}}
+DOMAIN-SUFFIX,dns.weixin.qq.com,{{{tracker_httpdns_policy}}}
+DOMAIN-SUFFIX,doh.pub,{{{tracker_httpdns_policy}}}
+DOMAIN-SUFFIX,dns.alidns.com,{{{tracker_httpdns_policy}}}
+DOMAIN-SUFFIX,cloudflare-dns.com,{{{tracker_httpdns_policy}}}
+DOMAIN-SUFFIX,dns.google,{{{tracker_httpdns_policy}}}
+# 注意：自有 DoH evertrail.top:8843 永不拦截。
+
+# --- Tier1 广告/归因 SDK（种子表与 rules/tier1-sdk.list 同步）---
+DOMAIN-SUFFIX,doubleclick.net,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,googlesyndication.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,googleadservices.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,gdt.qq.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,adnxs.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,adsrvr.org,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,criteo.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,taboola.com,{{{tracker_sdk_policy}}}
+DOMAIN-SUFFIX,outbrain.com,{{{tracker_sdk_policy}}}
+# --- 40-Lee-Amap-Clean.sgmodule ---
+DOMAIN,amap-aos-info-nogw.amap.com,{{{amap_ad_policy}}}
+DOMAIN,optimus-ads.amap.com,{{{amap_ad_policy}}}
+# --- 60-Lee-Ctrip-Clean.sgmodule ---
+DOMAIN,ma-adx.ctrip.com,{{{ctrip_tracking}}}
+DOMAIN,tcpgateway-ali2.ctrip.com,{{{ctrip_gateway}}}
+DOMAIN,tcpgateway-sgp.trip.com,{{{ctrip_gateway}}}
+# --- 70-Lee-Moji-Clean.sgmodule ---
+DOMAIN,ad.api.moji.com,{{{moji_domain_policy}}}
+DOMAIN,adlaunch.moji.com,{{{moji_domain_policy}}}
+DOMAIN,ads.mojicdn.com,{{{moji_domain_policy}}}
+# --- 120-Lee-Mafengwo-Clean.sgmodule ---
+DOMAIN-SUFFIX,advert.mafengwo.cn,{{{mafengwo_domain_policy}}}
+# --- 140-Lee-QQMusic-Rules.sgmodule ---
+DOMAIN,ad.tencentmusic.com,{{{qqmusic_policy}}}
+DOMAIN,adcdn.tencentmusic.com,{{{qqmusic_policy}}}
+DOMAIN,adcdn6.tencentmusic.com,{{{qqmusic_policy}}}
+DOMAIN,adexpo.tencentmusic.com,{{{qqmusic_policy}}}
+DOMAIN,adclick.tencentmusic.com,{{{qqmusic_policy}}}
+DOMAIN,adstats.tencentmusic.com,{{{qqmusic_policy}}}
+DOMAIN,tmead.y.qq.com,{{{qqmusic_policy}}}
+DOMAIN,tmeadbak.y.qq.com,{{{qqmusic_policy}}}
+DOMAIN,tmeadcomm.y.qq.com,{{{qqmusic_policy}}}
+DOMAIN,tmeadquic.y.qq.com,{{{qqmusic_policy}}}
+# --- 150-Lee-Meituan-Clean.sgmodule ---
+DOMAIN-SUFFIX,analytics.meituan.net,{{{meituan_report_policy}}}
+DOMAIN-SUFFIX,wmlog.meituan.com,{{{meituan_report_policy}}}
+DOMAIN-SUFFIX,mads.meituan.com,{{{meituan_report_policy}}}
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,{{{meituan_report_policy}}}
+DOMAIN-SUFFIX,dreport.meituan.net,{{{meituan_report_policy}}}
+DOMAIN-SUFFIX,report.meituan.net,{{{meituan_report_policy}}}
+
+[URL Rewrite]
+# --- 40-Lee-Amap-Clean.sgmodule ---
+^https://oss\.amap\.com/.*/banner/lists - reject-dict
+^https://sns\.amap\.com/.*/msgbox/pull_mp - reject-dict
+# --- 50-Lee-Xiaohongshu-Clean.sgmodule ---
+^https://www\.xiaohongshu\.com/.*(surprisebox|marketing/box/trigger|guide/user_banner|ads/resource|hey_gallery) - reject-dict
+^https://edith\.xiaohongshu\.com/.*(surprisebox|marketing/box/trigger|note/guide) - reject-dict
+# --- 80-Lee-Bilibili-Clean.sgmodule ---
+^https://app\.bilibili\.com/x/(resource/top/activity|v2/patch/tab) - reject-dict
+# --- 100-Lee-Umetrip-Splash.sgmodule ---
+^https://oss\.umetrip\.com/fs/advert/polite - reject-200
+^https://(startup|discardrp)\.umetrip\.com/gateway/api/umetrip/native - reject-dict
+# --- 120-Lee-Mafengwo-Clean.sgmodule ---
+^https://mapi\.mafengwo\.cn/(travelguide/)?ad(/|\?|$) - reject-dict
+^https://mapi\.mafengwo\.cn/ad/get_launch_ad_list/ - reject-dict
+^https://mapi\.mafengwo\.cn/widget/note/get_widget_note - reject-dict
+# --- 130-Lee-iReader-Clean.sgmodule ---
+^https://ih2\.ireader\.com/zyapi/bookstore/ad/ - reject-dict
+^https://ih2\.ireader\.com/zyapi/self/screen/ad - reject-dict
+^https://ih2\.ireader\.com/zycl/api/ad/ - reject-dict
+# --- 170-Lee-Qunar-Clean.sgmodule ---
+^https://qde\.qunar\.com/preload(\?|$) - reject-200
+^https://client\.qunar\.com/pitcher-proxy\?([^&]*&)*qrt=p_splashAd(&|$) - reject-dict
+
+[Map Local]
+# --- 80-Lee-Bilibili-Clean.sgmodule ---
+^https://app\.bilibili\.com/x/v2/splash/(list|show) data-type=json data="{\"code\":0,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"show\":[],\"list\":[]}}" status-code=200
+# --- 90-Lee-Beike-Clean.sgmodule ---
+^https://apps\.api\.ke\.com/.*config/config/(bootpage|getactivityconfig) data-type=json data="{}" status-code=200
+# --- 110-Lee-2bulu-Clean.sgmodule ---
+^https://helper\.2bulu\.com/.*(getSplash|advert/getUniversalAd|adConfig/get|getPopInfo) data-type=json data="{}" status-code=200
+# --- 150-Lee-Meituan-Clean.sgmodule ---
+^https://wmapi\.meituan\.com/api/v[0-9]+/(loadInfo|openscreen|startpicture) data-type=json data="{}" status-code=200
+# --- 160-Lee-Didi-Clean.sgmodule ---
+^https://res\.xiaojukeji\.com/.*(getMulti|xpget|mget) data-type=json data="{}" status-code=200
+^https://conf\.diditaxi\.com\.cn/homepage/v[0-9]+/other/(fast|slow) data-type=json data="{}" status-code=200
+# --- 170-Lee-Qunar-Clean.sgmodule ---
+^https://homefront\.qunar\.com/front/splash/ad(\?|$) data-type=json data="{}" status-code=200
+
+[Body Rewrite]
+# --- 40-Lee-Amap-Clean.sgmodule ---
+^https://m5\.amap\.com/ws/valueadded/alimama/splash_screen http-response-jq 'if {{{master}}} and {{{amap_splash}}} and (.data.ad|type)=="array" then .data.ad |= map((if (.set|type)=="object" and (.set.setting|type)=="object" then .set.setting.display_time=0 else . end) | (if (.creative|type)=="array" then .creative |= map(if type=="object" then .start_time=4102444800 | .end_time=4102444800 else . end) else . end)) else . end'
+^https://m5\.amap\.com/ws/faas/amap-navigation/main-page http-response-jq 'if {{{master}}} and {{{amap_home}}} then walk(if type=="array" then map(select(if type=="object" then (((.dataKey//"")|test("ad|banner|coupon|activity";"i"))|not) else true end)) else . end) else . end'
+^https://m5\.amap\.com/shield/search_poi/sug http-response-jq 'if {{{master}}} and {{{amap_search}}} then walk(if type=="object" and (.tip_list|type)=="array" then .tip_list |= map(select((((.tip.result_type//.result_type//"")|test("^(ad|poi_ad)$"))|not))) else . end) else . end'
+^https://m5\.amap\.com/shield/search/poi/detail http-response-jq 'if {{{master}}} and {{{amap_poi}}} and (.data.modules|type)=="object" then .data.modules |= with_entries(select(.key | test("CouponBanner|adStore|operation_banner|Rec$|goods|banner";"i") | not)) else . end'
+^https://m5\.amap\.com/.*(routeInfo|routePlan) http-response-jq 'if {{{master}}} and {{{amap_navi}}} then walk(if type=="array" then map(select(if type=="object" then (((.dynamic_id_s//"")|test("^ads-[0-9]+$"))|not) else true end)) else . end) else . end'
+# --- 50-Lee-Xiaohongshu-Clean.sgmodule ---
+^https://(edith|rec)\.xiaohongshu\.com/api/sns/v[0-9]+/(homefeed|localfeed|followfeed) http-response-jq 'def strong: ((.ads_info//null)!=null and .ads_info!={} and .ads_info!=[]) or .is_ads==true or ((.recommend.track_id//"")|contains("pgy")); if {{{master}}} and {{{xhs_feed}}} then (if (.data|type)=="array" then .data |= map(select(strong|not)) elif (.data.items|type)=="array" then .data.items |= map(select(strong|not)) else . end) else . end'
+^https://(edith|rec|www)\.xiaohongshu\.com/.*videofeed http-response-jq 'if {{{master}}} and {{{xhs_feed}}} then walk(if type=="array" then map(select(if type=="object" then ((has("ad") or has("order_cooperate"))|not) else true end)) else . end) else . end'
+^https://edith\.xiaohongshu\.com/.*system_service/splash_config http-response-jq 'if {{{master}}} and {{{xhs_splash}}} then walk(if type=="object" then (if has("ads_groups") then .ads_groups=[] else . end) | (if has("bidding_ads") then .bidding_ads=[] else . end) else . end) else . end'
+^https://edith\.xiaohongshu\.com/.*system_service/config http-response-jq 'if {{{master}}} and {{{xhs_splash}}} and (.data|type)=="object" then .data |= del(.splash,.loading_img) else . end'
+# --- 60-Lee-Ctrip-Clean.sgmodule ---
+^https://m\.ctrip\.com/restapi/soa2/13916/json/tripAds(\?|$) http-response-jq '([if {{{master}}} and {{{ctrip_splash}}} then 5 else empty end, if {{{ctrip_popup}}} then 2 else empty end, if {{{ctrip_waterfall}}} then 1 else empty end]) as $drop | if (.seats|type)=="array" then .seats |= map(if (.ads|type)=="array" then .ads |= map(select(((.impType|try tonumber catch -999) as $t | ($drop|index($t))==null))) else . end) else . end'
+# --- 70-Lee-Moji-Clean.sgmodule ---
+^https://mme\.api\.moji\.com/json/entrance/list(\?|$) http-response-jq 'if {{{master}}} and {{{moji_entrance}}} then walk(if type=="array" then map(select(if type=="object" then (((.name//.title//.regionName//"")|test("banner|灯泡";"i"))|not) else true end)) else . end) else . end'
+# --- 80-Lee-Bilibili-Clean.sgmodule ---
+^https://app\.bilibili\.com/x/v2/feed/index(\?|$) http-response-jq 'if {{{master}}} and {{{bili_feed}}} and (.data.items|type)=="array" then .data.items |= map(select((((.ad_info//null)!=null and .ad_info!={}) or ((.banner_item//null)!=null and .banner_item!={}))|not)) else . end'
+^https://app\.bilibili\.com/x/v2/feed/index/story http-response-jq 'if {{{master}}} and {{{bili_story}}} then walk(if type=="array" then map(select(if type=="object" then (((.card_goto//"")|test("^vertical_ad"))|not) else true end)) else . end) else . end'
+# --- 90-Lee-Beike-Clean.sgmodule ---
+^https://apps\.api\.ke\.com/platform/shellapp/homepage/initData/mini http-response-jq 'if {{{master}}} and {{{beike_home}}} and (.data|type)=="object" then .data |= del(.bootpage,.bottom_bar_activity) else . end'
+# --- 110-Lee-2bulu-Clean.sgmodule ---
+^https://helper\.2bulu\.com/.*getAppEntranceConfig http-response-jq 'if {{{master}}} and {{{bulu_entrance}}} then walk(if type=="object" and (.configData|type)=="string" then (. as $orig | try (.configData |= ((fromjson | del(.adPlatform,.adsConfig,.adSplashShowTypeWhenHotStart,.showMeBaiHeAdView,.od_adsType) | with_entries(select(.key|test("^adIntertitial")|not))) | tojson)) catch $orig) else . end) else . end'
+# --- 120-Lee-Mafengwo-Clean.sgmodule ---
+^https://mapi\.mafengwo\.cn/user/profile/get_(list|profile) http-response-jq 'if {{{master}}} and {{{mafengwo_profile}}} then (if (.data.list|type)=="array" then .data.list |= map(select(.style!="inspire")) else . end) | (if (.data.user_info.daka_guide_info|type)=="object" then .data.user_info.daka_guide_info.is_show_tip=0 | .data.user_info.daka_guide_info.tip="" else . end) else . end'
+# --- 160-Lee-Didi-Clean.sgmodule ---
+^https://common\.diditaxi\.com\.cn/.*yuantu http-response-jq 'if {{{master}}} and {{{didi_banner}}} then walk(if type=="array" then map(select(if type=="object" then (((.type//.cardType//"")|test("top_banner"))|not) else true end)) else . end) else . end'
+^https://common\.diditaxi\.com\.cn/.*usercenter/me http-response-jq 'if {{{master}}} and {{{didi_my}}} then walk(if type=="array" then map(select(if type=="object" then (((.name//.title//"")|test("天天领福利|金融服务"))|not) else true end)) else . end) else . end'
+
+[Script]
+# --- 20-Lee-Param-Clean.sgmodule ---
+param-clean = type=http-request, pattern=^https://(www\.)?(youtube\.com|youtu\.be|x\.com|instagram\.com|open\.spotify\.com)/, requires-body=0, script-path=https://raw.githubusercontent.com/Takuuaka/lee-shadowrocket-modules/main/scripts/param-clean.js, argument="sites={{{param_sites}}}", timeout=5
+# --- 30-Lee-Reddit-Feed-Clean.sgmodule ---
+reddit-clean = type=http-response, pattern=^https://gql-fed\.reddit\.com/, requires-body=1, max-size=2097152, script-path=https://raw.githubusercontent.com/Takuuaka/lee-shadowrocket-modules/main/scripts/reddit-feed-clean.js, argument="mode={{{reddit_mode}}}", timeout=10
+
+[MITM]
+hostname = %APPEND% www.youtube.com, youtu.be, x.com, www.instagram.com, open.spotify.com, gql-fed.reddit.com, m5.amap.com, oss.amap.com, sns.amap.com, edith.xiaohongshu.com, www.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, m.ctrip.com, mme.api.moji.com, app.bilibili.com, apps.api.ke.com, oss.umetrip.com, startup.umetrip.com, discardrp.umetrip.com, helper.2bulu.com, mapi.mafengwo.cn, ih2.ireader.com, wmapi.meituan.com, res.xiaojukeji.com, conf.diditaxi.com.cn, common.diditaxi.com.cn, homefront.qunar.com, qde.qunar.com, client.qunar.com
